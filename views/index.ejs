@@ -1,0 +1,333 @@
+<%- include('partials/header', { user: user }) %>
+
+
+<style>
+  .stream-section {
+  max-width: 1000px;
+  margin: 3rem auto;
+  padding: 0 20px;
+}
+
+.stream-title {
+  font-size: 1.6rem;
+  color: #4f46e5;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.stream-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+.stream-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+}
+
+.stream-card:hover {
+  transform: translateY(-4px);
+}
+
+.stream-avatar-wrapper {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #4f46e5;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.stream-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stream-profession {
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+.stream-btn {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.3s;
+}
+
+.stream-btn:hover {
+  background: #3c38c2;
+}
+  .menu-bar {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  }
+
+  .menu-item {
+    flex: 1 1 180px;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 1rem;
+    text-align: center;
+    font-weight: 500;
+    color: #4f46e5;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .menu-item:hover {
+    background-color: #4f46e5;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  @media (max-width: 600px) {
+    .menu-bar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .menu-item {
+      width: 100%;
+    }
+  }
+
+  .paiement-box {
+    display: none;
+    margin-top: 2rem;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+
+
+  .form-wrapper {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+   box-sizing: border-box;
+  padding: 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  overflow-y: auto;
+}
+
+.form-columns {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.form-block {
+  flex: 1 1 450px;
+  min-width: 300px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #444;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.form-group textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.actions {
+  margin-top: 30px;
+  text-align: left;
+}
+
+.btn {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: #3c38c2;
+}
+
+@media (max-width: 768px) {
+  .form-columns {
+    flex-direction: column;
+  }
+
+  .form-wrapper {
+    padding: 20px;
+  }
+
+  .form-block {
+    min-width: 100%;
+  }
+}
+.annonce-modal {
+  max-width: 1000px;
+  width: 95%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 768px) {
+  .form-columns {
+    flex-direction: column;
+  }
+
+  .form-wrapper {
+    padding: 20px;
+  }
+
+  .form-block {
+    min-width: 100%;
+  }
+
+  .annonce-modal {
+    max-height: none;
+    height: auto;
+    overflow-y: visible;
+    padding: 20px;
+  }
+}
+
+/* En dehors du @media */
+.overlay {
+  overflow-y: auto;
+}
+
+.preview-box {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #333;
+}
+.preview-box strong {
+  color: #4f46e5;
+}
+.stream-btn.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: default;
+}
+</style>
+<section class="menu-bar">
+  <a href="/projets/paiement-plans" class="menu-item">📄 Déposer un CV</a>
+  <a href="/annonceform" class="menu-item">📢 Poster une annonce</a>
+  <a href="/cv/populaires" class="menu-item">🔥 CV populaires</a>
+  <a href="/annonces/populaires" class="menu-item">⭐ Annonces populaires</a>
+  <a href="/astuces" class="menu-item">💡 Astuce</a>
+</section>
+
+<section class="stream-section">
+  <h2 class="stream-title">🎯 CVs publics</h2>
+  <div class="stream-grid">
+    <% if (Array.isArray(cvs) && cvs.length) { %>
+      <% cvs.forEach(cv => { %>
+        <div class="stream-card">
+          <div class="stream-avatar-wrapper">
+            <img src="<%= cv.avatar_url ? cv.avatar_url : '/images/default-avatar.png' %>" alt="Avatar" class="stream-avatar">
+          </div>
+          <div class="stream-profession">
+            <%= cv.profession ? cv.profession : 'Profession non renseignée' %>
+          </div>
+          <% if (cv.cv_pdf_url) { %>
+            <div style="margin:5px 0;">
+              <a href="<%= cv.cv_pdf_url %>" target="_blank" class="stream-btn">Télécharger le CV</a>
+            </div>
+          <% } %>
+          <% if (user) { %>
+            <a href="/cv/details/<%= cv.id %>" class="stream-btn">CV détails</a>
+          <% } else { %>
+            <span class="stream-btn disabled">CV détails</span>
+          <% } %>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <p style="text-align:center; width:100%;">Aucun CV disponible pour le moment.</p>
+    <% } %>
+  </div>
+</section>
+
+
+
+
+<%- include('partials/footer', { user: user }) %>

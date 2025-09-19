@@ -1,0 +1,132 @@
+<%- include('partials/header', { user: user }) %>
+
+<main style="padding:40px; max-width:900px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+  <h2 style="text-align:center; color:#f57c00; margin-bottom:25px;">Détails du CV</h2>
+
+  <!-- Avatar -->
+  <% if (cv.avatar_url) { %>
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="<%= cv.avatar_url %>" alt="Avatar" style="width:150px; height:150px; border-radius:50%; object-fit:cover;">
+    </div>
+  <% } %>
+
+  <table style="width:100%; border-collapse:collapse; gap:10px;">
+    <!-- Infos générales -->
+    <tr>
+      <td><strong>Nom :</strong></td>
+      <td><%= cv.nom || 'Non renseigné' %></td>
+    </tr>
+    <tr>
+      <td><strong>Téléphone :</strong></td>
+      <td><%= cv.phone || 'Non renseigné' %></td>
+    </tr>
+    <tr>
+      <td><strong>District :</strong></td>
+      <td><%= cv.district || 'Non renseigné' %></td>
+    </tr>
+    <tr>
+      <td><strong>Profession :</strong></td>
+      <td><%= cv.profession || cv.other_profession || cv.otherProfession || 'Non renseigné' %></td>
+    </tr>
+    <tr>
+      <td><strong>Disponibilité :</strong></td>
+      <td><%= cv.disponibilite || 'Non renseignée' %></td>
+    </tr>
+    <tr>
+      <td><strong>Description :</strong></td>
+      <td><%= cv.description || 'Aucune description' %></td>
+    </tr>
+    <!-- Spécifique Basic -->
+    <% if (cv.detail_profession) { %>
+      <tr>
+        <td><strong>Détail Profession :</strong></td>
+        <td><%= cv.detail_profession %></td>
+      </tr>
+    <% } %>
+    <% if (cv.poste_actuel) { %>
+      <tr>
+        <td><strong>Poste actuel :</strong></td>
+        <td><%= cv.poste_actuel %></td>
+      </tr>
+    <% } %>
+    <% if (cv.diplome) { %>
+      <tr>
+        <td><strong>Diplôme :</strong></td>
+        <td><%= cv.diplome %></td>
+      </tr>
+    <% } %>
+    <% if (cv.otherprofession) { %>
+      <tr>
+        <td><strong>Autre Profession :</strong></td>
+        <td><%= cv.otherprofession %></td>
+      </tr>
+    <% } %>
+    <% if (cv.poste) { %>
+      <tr>
+        <td><strong>Poste :</strong></td>
+        <td><%= cv.poste %></td>
+      </tr>
+    <% } %>
+    <% if (cv.actions_left !== undefined) { %>
+      <tr>
+        <td><strong>Actions restantes :</strong></td>
+        <td><%= cv.actions_left %></td>
+      </tr>
+    <% } %>
+
+    <!-- Spécifique Premium -->
+    <% if (cv.email) { %>
+      <tr>
+        <td><strong>Email :</strong></td>
+        <td><%= cv.email %></td>
+      </tr>
+    <% } %>
+    <% if (cv.linkedin) { %>
+      <tr>
+        <td><strong>LinkedIn :</strong></td>
+        <td><a href="<%= cv.linkedin %>" target="_blank"><%= cv.linkedin %></a></td>
+      </tr>
+    <% } %>
+    <% if (cv.cv_pdf_url) { %>
+      <tr>
+        <td><strong>CV PDF :</strong></td>
+        <td><a href="<%= cv.cv_pdf_url %>" target="_blank">Télécharger le PDF</a></td>
+      </tr>
+    <% } %>
+    <% if (cv.tags_competences) { %>
+      <tr>
+        <td><strong>Compétences :</strong></td>
+        <td><%= cv.tags_competences %></td>
+      </tr>
+    <% } %>
+    <% if (cv.travaux1_url || cv.travaux2_url || cv.travaux3_url || cv.travaux4_url) { %>
+      <tr>
+        <td><strong>Travaux :</strong></td>
+        <td>
+          <% if(cv.travaux1_url){ %><a href="<%= cv.travaux1_url %>" target="_blank">Travail 1</a><br><% } %>
+          <% if(cv.travaux2_url){ %><a href="<%= cv.travaux2_url %>" target="_blank">Travail 2</a><br><% } %>
+          <% if(cv.travaux3_url){ %><a href="<%= cv.travaux3_url %>" target="_blank">Travail 3</a><br><% } %>
+          <% if(cv.travaux4_url){ %><a href="<%= cv.travaux4_url %>" target="_blank">Travail 4</a><br><% } %>
+        </td>
+      </tr>
+    <% } %>
+    <% if (cv.travaux_url) { %>
+      <tr>
+        <td><strong>Travaux URL :</strong></td>
+        <td><a href="<%= cv.travaux_url %>" target="_blank"><%= cv.travaux_url %></a></td>
+      </tr>
+    <% } %>
+    <% if (cv.travaux_urls) { %>
+      <tr>
+        <td><strong>Travaux multiples :</strong></td>
+        <td><%= cv.travaux_urls %></td>
+      </tr>
+    <% } %>
+  </table>
+
+  <div style="margin-top:20px; text-align:center;">
+    <a href="/profil/vos-cv" class="submit-btn" style="background:#f57c00; color:white; padding:10px 20px; border-radius:8px; text-decoration:none;">Retour à mes CVs</a>
+  </div>
+</main>
+
+<%- include('partials/footer', { user: user }) %>

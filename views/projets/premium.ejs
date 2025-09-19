@@ -1,0 +1,167 @@
+<%- include('../partials/header', { user: user }) %>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<main style="padding:40px; background:#f4f4f4;">
+  <div class="container" style="max-width:900px; margin:0 auto; background:#fff; padding:40px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+    <h2 style="text-align:center; color:#e67e22; margin-bottom:25px;">Formulaire Premium</h2>
+<form action="/projets/premium" method="POST" enctype="multipart/form-data" class="cv-form">
+  <table style="width:100%; border-collapse:collapse; gap:15px;">
+    <!-- Identité -->
+    <tr>
+      <td><label for="nom"><i class="fa-solid fa-user"></i> Nom :</label></td>
+      <td><input type="text" id="nom" name="nom" required placeholder="Votre nom"></td>
+    </tr>
+
+    <tr>
+      <td><label for="email"><i class="fa-solid fa-envelope"></i> Email :</label></td>
+      <td><input type="email" id="email" name="email" required placeholder="Votre email"></td>
+    </tr>
+
+    <tr>
+      <td><label for="phone"><i class="fa-solid fa-phone"></i> Téléphone :</label></td>
+      <td><input type="text" id="phone" name="phone" required placeholder="Votre téléphone"></td>
+    </tr>
+
+    <tr>
+      <td><label for="district"><i class="fa-solid fa-location-dot"></i> District :</label></td>
+      <td><input type="text" id="district" name="district" placeholder="Votre district"></td>
+    </tr>
+
+    <!-- Profil professionnel -->
+    <tr>
+      <td><label for="profession"><i class="fa-solid fa-briefcase"></i> Profession :</label></td>
+      <td>
+        <select id="profession" name="profession" required onchange="toggleOtherProfession(this.value)">
+          <option value="">-- Sélectionnez --</option>
+          <option>Ingénieur</option>
+          <option>Chauffeur</option>
+          <option>Mécanicien</option>
+          <option>Docteur</option>
+          <option>Enseignant</option>
+          <option>Maitre</option>
+          <option>Avocat</option>
+          <option>Juriste</option>
+          <option>Électricien</option>
+          <option>Comptable</option>
+          <option>Camioneur</option>
+          <option>Baby-sitter</option>
+          <option>Plombier</option>
+          <option>Carreleur</option>
+          <option>Cableur</option>
+          <option>DJ</option>
+          <option>Musicien</option>
+          <option>Service Traiteur</option>
+          <option>Autre</option>
+        </select>
+        <input type="text" id="otherProfession" name="otherProfession"
+               placeholder="Veuillez préciser votre métier"
+               style="display:none; margin-top:5px; width:95%;">
+      </td>
+    </tr>
+
+    <tr>
+      <td><label for="poste"><i class="fa-solid fa-briefcase"></i> Poste actuel :</label></td>
+      <td><input type="text" id="poste" name="poste" placeholder="Ex: Chef de projet, Responsable logistique..."></td>
+    </tr>
+
+    <tr>
+      <td><label for="diplome"><i class="fa-solid fa-graduation-cap"></i> Diplôme :</label></td>
+      <td><input type="text" id="diplome" name="diplome" placeholder="Votre diplôme"></td>
+    </tr>
+
+    <tr>
+      <td><label for="disponibilite"><i class="fa-solid fa-calendar-days"></i> Disponibilité :</label></td>
+      <td>
+        <select id="disponibilite" name="disponibilite">
+          <option value="">-- Sélectionnez --</option>
+          <option value="immediat">Immédiat</option>
+          <option value="une_semaine">Une semaine</option>
+          <option value="un_mois">Un mois</option>
+        </select>
+      </td>
+    </tr>
+
+    <tr>
+      <td><label for="description"><i class="fa-solid fa-align-left"></i> Description :</label></td>
+      <td>
+        <textarea id="description" name="description" rows="4" required
+                  placeholder="Décrivez votre profil, vos compétences, vos expériences..."
+                  style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; font-size:1rem;"></textarea>
+      </td>
+    </tr>
+
+    <!-- Valorisation visuelle -->
+    <tr>
+      <td><label for="avatar"><i class="fa-solid fa-image"></i> Photo de profil :</label></td>
+      <td><input type="file" id="avatar" name="avatar" accept="image/*"></td>
+    </tr>
+
+    <tr>
+      <td><label><i class="fa-solid fa-images"></i> Travaux réalisés :</label></td>
+      <td>
+        <input type="file" name="travaux1" accept="image/*">
+        <input type="file" name="travaux2" accept="image/*">
+        <input type="file" name="travaux3" accept="image/*">
+        <input type="file" name="travaux4" accept="image/*">
+      </td>
+    </tr>
+
+    <!-- Champs bonus -->
+    <tr>
+      <td><label for="linkedin"><i class="fa-brands fa-linkedin"></i> Profil LinkedIn :</label></td>
+      <td><input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/..."></td>
+    </tr>
+
+    <tr>
+      <td><label for="cv_pdf"><i class="fa-solid fa-file-pdf"></i> CV (PDF) :</label></td>
+      <td><input type="file" id="cv_pdf" name="cv_pdf" accept=".pdf,.doc,.docx"></td>
+    </tr>
+
+    <tr>
+      <td><label for="tags_competences"><i class="fa-solid fa-tags"></i> Compétences clés :</label></td>
+      <td><input type="text" id="tags_competences" name="tags_competences" placeholder="Ex: JavaScript, gestion de projet, soudure..."></td>
+    </tr>
+
+    <!-- Submit -->
+    <tr>
+      <td colspan="2" style="text-align:center;">
+        <button type="submit" class="submit-btn"><i class="fa-solid fa-paper-plane"></i> Envoyer</button>
+      </td>
+    </tr>
+  </table>
+</form>
+    
+  </div>
+</main>
+
+<style>
+  table td { padding: 10px; vertical-align: middle; }
+  input, select {
+    padding: 10px; font-size: 1rem;
+    border-radius: 8px; border: 1px solid #ccc;
+    width: 100%; box-sizing: border-box; transition: 0.3s;
+  }
+  input:focus, select:focus { outline: none; border-color: #e67e22; }
+  .submit-btn {
+    background: #e67e22; color: white; border: none;
+    padding: 12px 20px; border-radius: 8px;
+    cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; transition: background 0.3s;
+  }
+  .submit-btn:hover { background: #d35400; }
+  @media (max-width:768px){
+    table,tr,td {display:block;width:100%;}
+    td {margin-bottom:15px;}
+  }
+</style>
+
+<script>
+  function toggleOtherProfession(value) {
+    const otherField = document.getElementById('otherProfession');
+    otherField.style.display = value === 'Autre' ? 'block' : 'none';
+  }
+</script>
+
+<%- include('../partials/footer') %>
